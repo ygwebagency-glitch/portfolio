@@ -152,10 +152,11 @@ const Contact = () => {
         alert("✅ Message sent successfully!");
         form.reset();
       })
-      .catch(() => alert("❌ Something went wrong."));
+      .catch((error) => {
+        alert("❌ Error sending message.");
+        console.error(error);
+      });
   }}
-  className="bg-[#111827]/90 backdrop-blur-xl
-             rounded-2xl p-10 border border-white/10 space-y-6"
 >
   <input type="hidden" name="form-name" value="contact" />
 
