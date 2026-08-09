@@ -5,27 +5,33 @@ const Contact = () => {
   const [active, setActive] = useState("email");
   const [success, setSuccess] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const form = e.target;
+  const handleSubmit = (e) => {
+  e.preventDefault();
 
-    const formData = new FormData(form);
+  const subject = encodeURIComponent(
+    "New Project Inquiry – Website Development"
+  );
 
-    try {
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString(),
-      });
+  const body = encodeURIComponent(
+`Hi Yousaf,
 
-      setSuccess(true);
-      form.reset();
-    } catch (error) {
-      alert("❌ Error sending message.");
-      console.error(error);
-    }
-  };
+Here are my project details:
 
+Name: ${formData.name}
+Email: ${formData.email}
+
+Project Requirements:
+${formData.message}
+
+Looking forward to your response.
+
+Best regards,
+${formData.name}`
+  );
+
+  window.location.href = 
+    `https://mail.google.com/mail/?view=cm&fs=1&to=ygwebagency@gmail.com&su=${subject}&body=${body}`;
+};
   return (
     <section
       id="contact"
