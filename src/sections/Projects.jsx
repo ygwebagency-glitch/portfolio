@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import project1 from "../assets/projects/project1.png";
-import project2 from "../assets/projects/project2.png";
-import project3 from "../assets/projects/project3.png";
-import project4 from "../assets/projects/project4.png";
+import project1 from "../assets/projects/project1.webp";
+import project2 from "../assets/projects/project2.webp";
+import project3 from "../assets/projects/project3.webp";
+import project4 from "../assets/projects/project4.webp";
 
 const projects = [
   {
