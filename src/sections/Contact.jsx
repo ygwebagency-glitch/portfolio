@@ -155,13 +155,42 @@ ${formData.name}`
                           bg-gradient-to-br from-purple-500/40 via-blue-500/40 to-purple-500/40">
 
             <form
-              name="contact"
-              method="POST"
-              data-netlify="true"
-              onSubmit={handleSubmit}
-              className="bg-[#111827]/90 backdrop-blur-xl
-                         rounded-2xl p-10 border border-white/10 space-y-6"
-            >
+  onSubmit={(e) => {
+    e.preventDefault();
+
+    const form = e.target;
+
+    const name = form.name.value;
+    const email = form.email.value;
+    const message = form.message.value;
+
+    const subject = encodeURIComponent(
+      "New Project Inquiry – Website Development"
+    );
+
+    const body = encodeURIComponent(
+`Hi Yousaf,
+
+Here are my project details:
+
+Name: ${name}
+Email: ${email}
+
+Project Requirements:
+${message}
+
+Looking forward to your response.
+
+Best regards,
+${name}`
+    );
+
+    window.location.href =
+      `https://mail.google.com/mail/?view=cm&fs=1&to=ygwebagency@gmail.com&su=${subject}&body=${body}`;
+  }}
+  className="bg-[#111827]/90 backdrop-blur-xl
+             rounded-2xl p-10 border border-white/10 space-y-6"
+>
               {/* Hidden Netlify field */}
               <input type="hidden" name="form-name" value="contact" />
 
