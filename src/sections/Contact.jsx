@@ -3,6 +3,28 @@ import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 
 const Contact = () => {
   const [active, setActive] = useState("email");
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+
+    const formData = new FormData(form);
+
+    try {
+      await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString(),
+      });
+
+      setSuccess(true);
+      form.reset();
+    } catch (error) {
+      alert("❌ Error sending message.");
+      console.error(error);
+    }
+  };
 
   return (
     <section
@@ -41,7 +63,6 @@ const Contact = () => {
                               rounded-2xl p-6 border border-white/10">
 
                 <div className="flex items-center gap-6">
-
                   <div className="w-16 h-16 flex items-center justify-center
                                   rounded-full bg-gradient-to-r
                                   from-green-400 to-emerald-500
@@ -57,7 +78,6 @@ const Contact = () => {
                       Quick response & instant communication
                     </p>
                   </div>
-
                 </div>
 
                 {active === "whatsapp" && (
@@ -78,7 +98,6 @@ const Contact = () => {
                     </a>
                   </div>
                 )}
-
               </div>
             </div>
 
@@ -96,7 +115,6 @@ const Contact = () => {
                               rounded-2xl p-6 border border-white/10">
 
                 <div className="flex items-center gap-6">
-
                   <div className="w-16 h-16 flex items-center justify-center
                                   rounded-full bg-gradient-to-r
                                   from-purple-500 to-blue-500
@@ -112,7 +130,6 @@ const Contact = () => {
                       For detailed discussions & proposals
                     </p>
                   </div>
-
                 </div>
 
                 {active === "email" && (
@@ -122,7 +139,6 @@ const Contact = () => {
                     </span>
                   </div>
                 )}
-
               </div>
             </div>
 
@@ -132,72 +148,61 @@ const Contact = () => {
           <div className="rounded-2xl p-[1px]
                           bg-gradient-to-br from-purple-500/40 via-blue-500/40 to-purple-500/40">
 
-            {/* ✅ NETLIFY FORM START */}
             <form
-  name="contact"
-  method="POST"
-  data-netlify="true"
-  onSubmit={(e) => {
-    e.preventDefault();
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              onSubmit={handleSubmit}
+              className="bg-[#111827]/90 backdrop-blur-xl
+                         rounded-2xl p-10 border border-white/10 space-y-6"
+            >
+              {/* Hidden Netlify field */}
+              <input type="hidden" name="form-name" value="contact" />
 
-    const form = e.target;
-    const formData = new FormData(form);
+              <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required
+                className="w-full p-4 rounded-xl bg-white/5 border border-white/10
+                           focus:outline-none focus:border-purple-500"
+              />
 
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString(),
-    })
-      .then(() => {
-        alert("✅ Message sent successfully!");
-        form.reset();
-      })
-      .catch((error) => {
-        alert("❌ Error sending message.");
-        console.error(error);
-      });
-  }}
->
-  <input type="hidden" name="form-name" value="contact" />
+              <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+                className="w-full p-4 rounded-xl bg-white/5 border border-white/10
+                           focus:outline-none focus:border-blue-500"
+              />
 
-  <input
-    type="text"
-    name="name"
-    placeholder="Full Name"
-    required
-    className="w-full p-4 rounded-xl bg-white/5 border border-white/10
-               focus:outline-none focus:border-purple-500"
-  />
+              <textarea
+                rows="5"
+                name="message"
+                placeholder="Tell me about your project..."
+                required
+                className="w-full p-4 rounded-xl bg-white/5 border border-white/10
+                           focus:outline-none focus:border-purple-500"
+              ></textarea>
 
-  <input
-    type="email"
-    name="email"
-    placeholder="Email Address"
-    required
-    className="w-full p-4 rounded-xl bg-white/5 border border-white/10
-               focus:outline-none focus:border-blue-500"
-  />
+              <button
+                type="submit"
+                className="w-full py-4 rounded-xl
+                           bg-gradient-to-r from-purple-500 to-blue-500
+                           hover:opacity-90 transition duration-300
+                           text-lg font-medium shadow-lg"
+              >
+                Send Message
+              </button>
 
-  <textarea
-    rows="5"
-    name="message"
-    placeholder="Tell me about your project..."
-    required
-    className="w-full p-4 rounded-xl bg-white/5 border border-white/10
-               focus:outline-none focus:border-purple-500"
-  ></textarea>
+              {success && (
+                <p className="text-green-400 text-sm text-center mt-4">
+                  ✅ Message sent successfully! We’ll contact you within 24 hours.
+                </p>
+              )}
 
-  <button
-    type="submit"
-    className="w-full py-4 rounded-xl
-               bg-gradient-to-r from-purple-500 to-blue-500
-               hover:opacity-90 transition duration-300
-               text-lg font-medium shadow-lg"
-  >
-    Send Message
-  </button>
-</form>
-            {/* ✅ NETLIFY FORM END */}
+            </form>
 
           </div>
 
