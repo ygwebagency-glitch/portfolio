@@ -134,53 +134,68 @@ const Contact = () => {
 
             {/* ✅ NETLIFY FORM START */}
             <form
-              name="contact"
-              method="POST"
-              data-netlify="true"
-              className="bg-[#111827]/90 backdrop-blur-xl
-                         rounded-2xl p-10 border border-white/10 space-y-6"
-            >
-              {/* Hidden field required for Netlify */}
-              <input type="hidden" name="form-name" value="contact" />
+  name="contact"
+  method="POST"
+  data-netlify="true"
+  onSubmit={(e) => {
+    e.preventDefault();
 
-              <input
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                required
-                className="w-full p-4 rounded-xl bg-white/5 border border-white/10
-                           focus:outline-none focus:border-purple-500"
-              />
+    const form = e.target;
+    const formData = new FormData(form);
 
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                required
-                className="w-full p-4 rounded-xl bg-white/5 border border-white/10
-                           focus:outline-none focus:border-blue-500"
-              />
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString(),
+    })
+      .then(() => {
+        alert("✅ Message sent successfully!");
+        form.reset();
+      })
+      .catch(() => alert("❌ Something went wrong."));
+  }}
+  className="bg-[#111827]/90 backdrop-blur-xl
+             rounded-2xl p-10 border border-white/10 space-y-6"
+>
+  <input type="hidden" name="form-name" value="contact" />
 
-              <textarea
-                rows="5"
-                name="message"
-                placeholder="Tell me about your project..."
-                required
-                className="w-full p-4 rounded-xl bg-white/5 border border-white/10
-                           focus:outline-none focus:border-purple-500"
-              ></textarea>
+  <input
+    type="text"
+    name="name"
+    placeholder="Full Name"
+    required
+    className="w-full p-4 rounded-xl bg-white/5 border border-white/10
+               focus:outline-none focus:border-purple-500"
+  />
 
-              <button
-                type="submit"
-                className="w-full py-4 rounded-xl
-                           bg-gradient-to-r from-purple-500 to-blue-500
-                           hover:opacity-90 transition duration-300
-                           text-lg font-medium shadow-lg"
-              >
-                Send Message
-              </button>
+  <input
+    type="email"
+    name="email"
+    placeholder="Email Address"
+    required
+    className="w-full p-4 rounded-xl bg-white/5 border border-white/10
+               focus:outline-none focus:border-blue-500"
+  />
 
-            </form>
+  <textarea
+    rows="5"
+    name="message"
+    placeholder="Tell me about your project..."
+    required
+    className="w-full p-4 rounded-xl bg-white/5 border border-white/10
+               focus:outline-none focus:border-purple-500"
+  ></textarea>
+
+  <button
+    type="submit"
+    className="w-full py-4 rounded-xl
+               bg-gradient-to-r from-purple-500 to-blue-500
+               hover:opacity-90 transition duration-300
+               text-lg font-medium shadow-lg"
+  >
+    Send Message
+  </button>
+</form>
             {/* ✅ NETLIFY FORM END */}
 
           </div>
