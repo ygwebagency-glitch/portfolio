@@ -20,8 +20,8 @@ const projects = [
       "A full-featured restaurant platform with online ordering, menu browsing, authentication, and admin dashboard.",
     image: project2,
     tech: ["MongoDB", "Express", "React", "Node.js", "Chart.js"],
-    live: "#",
-    github: "#",
+    live: "https://yousafdev.netlify.app/",
+    github: "https://github.com/ygwebagency-glitch/waffle-house",
   },
   {
     title: "CloneVoice AI",
